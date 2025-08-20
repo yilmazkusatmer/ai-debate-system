@@ -72,7 +72,28 @@ npm run dev:server  # Backend on port 3001
 npm run dev:client  # Frontend on port 5173
 ```
 
-### 4. Open the System
+### 4. Alternative: Docker Compose
+
+**Prerequisites**: Docker and Docker Compose installed
+
+```bash
+# Start with Docker Compose (identical to npm run dev)
+docker-compose up
+
+# Or in background
+docker-compose up -d
+
+# Stop
+docker-compose down
+```
+
+**Access:**
+- Frontend: `http://localhost:5173` (Vite Dev Server)
+- Backend: `http://localhost:3001`
+
+**Note**: OpenAI API key is already configured in `docker-compose.yml`
+
+### 5. Open the System
 
 Go to `http://localhost:5173` in your browser.
 
@@ -248,7 +269,21 @@ CLIENT_URL=https://yourdomain.com
 NODE_ENV=production
 ```
 
-### Docker (Optional)
+### Docker Development (Alternative Start Method)
+
+The system includes Docker Compose configuration for easy development:
+
+```bash
+# Start development environment
+docker-compose up
+
+# Includes:
+# - Hot reload for both frontend and backend
+# - Volume mounting for live code changes
+# - Same ports as local development (3001, 5173)
+```
+
+### Docker Production
 ```dockerfile
 FROM node:20-alpine
 WORKDIR /app
